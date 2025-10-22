@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto 5 | Testimonios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="testimonials-container">
+        
+        <div class="testimonial-card dark bubble">
+            <p class="testimonial-text">
+                He estado resolviendo todas las ideas de proyectos en Php y estoy sorprendido de lo mucho que he avanzado desde donde empecé.
+                <br><br>
+                ¡Altamente recomendado!
+            </p>
+            <div class="profile-info">
+                <img src="img/person-f-2.png" alt="Artem Jones">
+                <div>
+                    <p class="name">Artem Jones</p>
+                    <p class="role">Desarrollador Frontend Junior</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card light">
+            <p class="testimonial-text">
+                Desde que comencé mi carrera en 2021, solo he seguido un recurso que realmente me ayudó a pasar de 0 a tener un trabajo y cambiar la trayectoria financiera de mi familia.
+            </p>
+            <div class="profile-info">
+                <img src="img/person-f-6_1.png" alt="Artem Jones">
+                <div>
+                    <p class="name">Artem Jones</p>
+                    <p class="role">Desarrollador Frontend Junior</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="testimonial-card image-card">
+            <img src="img/person-f-7.png" alt="Hombre" class="large-image">
+        </div>
+
+        <div class="testimonial-card dark">
+            <p class="stars">★★★★★</p>
+            <p class="name" style="font-size: 20px; margin-bottom: 2px;">Michel Jackie</p>
+            <p class="role" style="font-size: 16px; margin-bottom: 16px;">Gerente de Ingeniería</p>
+            <p class="testimonial-text" style="margin-bottom: 0;">
+                Me encuentro recomendando **roadmap.sh** a todos los becarios o desarrolladores junior. Es una excelente manera de mejorar tus habilidades y crecer en tu carrera.
+            </p>
+        </div>
+        
+        <div class="testimonial-card full light carousel-container">
+            <input type="radio" name="thumb-nav" id="thumb-1" checked>
+            <input type="radio" name="thumb-nav" id="thumb-2">
+            <input type="radio" name="thumb-nav" id="thumb-3">
+
+            <div class="text-track">
+                <div class="slide-content">
+                    <p class="testimonial-text full-text">
+                        roadmap.sh es un recurso increíble. Tuve la suerte de descubrirlo durante mis días universitarios en 2018. En ese entonces, era solo un único repositorio con tres imágenes. Es asombroso ver el impacto que ha tenido en millones de vidas desde entonces.
+                    </p>
+                </div>
+                <div class="slide-content"></div> 
+                <div class="slide-content"></div>
+            </div>
+
+            <div class="carousel-nav">
+                <label for="thumb-1" class="arrow prev" style="font-size: 30px;">&lt;</label>
+
+                <div class="carousel-track">
+                    <label for="thumb-1" class="thumb-label">
+                        <img src="img/person-f-2.png" alt="Artem Jones" class="thumb">
+                    </label>
+                    <label for="thumb-2" class="thumb-label">
+                        <img src="img/person-f-6_1.png" alt="Michel Jackie" class="thumb">
+                    </label>
+                    <label for="thumb-3" class="thumb-label">
+                        <img src="img/person-f-7.png" alt="Otro Artem Jones" class="thumb">
+                    </label>
+                </div>
+
+                <label for="thumb-1" class="arrow next" style="font-size: 30px;">&gt;</label>
+            </div>
+            
+            <p class="bottom-name name" style="display: block;">Artem Jones</p>
+        </div>
+    </div>
+</body>
+</html>

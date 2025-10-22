@@ -1,0 +1,354 @@
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            /* Cuadrícula de 4 columnas */
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(250px, auto);
+            gap: 24px;
+        }
+
+        /* Tarjetas base */
+        .testimonial-card {
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Tarjeta oscura */
+        .testimonial-card.dark {
+            background-color: #1a1a1a;
+            color: white;
+        }
+
+        /* Tarjeta clara */
+        .testimonial-card.light {
+            background-color: white;
+            color: #333;
+        }
+
+        /* Tarjeta con imagen */
+        .testimonial-card.image-card {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .large-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Tarjeta con burbuja de chat */
+        .testimonial-card.bubble {
+            position: relative;
+        }
+
+        /* Puntero de la burbuja hacia abajo */
+        .testimonial-card.bubble::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 40px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 12px solid #1a1a1a; /* El color de la tarjeta oscura */
+        }
+
+        /* Texto de testimonio */
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .testimonial-text br {
+            margin-bottom: 12px;
+            display: block;
+            content: "";
+        }
+
+        .testimonial-text strong {
+            font-weight: 700;
+        }
+
+        /* Información del perfil */
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .profile-info img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .role {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .dark .role {
+            color: #bbb;
+        }
+
+        /* Estrellas */
+        .stars {
+            color: #ffc107;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        /* Carrusel */
+        .carousel-container {
+            position: relative;
+            padding-bottom: 20px; 
+            overflow: hidden;
+        }
+
+        .text-track {
+            display: flex;
+            transition: transform 0.4s ease;
+            margin-bottom: 30px;
+        }
+
+        .slide-content {
+            min-width: 100%;
+            padding: 0 28px; 
+        }
+        
+        .carousel-container .slide-content {
+            padding-top: 28px;
+        }
+
+
+        .full-text {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* Navegación del carrusel */
+        .carousel-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 28px 20px 28px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0;
+            scrollbar-width: none;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .thumb-label {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+            flex-shrink: 0;
+        }
+
+        .thumb-label.active,
+        .thumb-label:hover {
+            opacity: 1;
+        }
+
+        .thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid transparent;
+        }
+
+        .thumb-label.active .thumb {
+            border-color: #4a6cf7;
+        }
+
+        .arrow {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 12px;
+            color: #333;
+            user-select: none;
+        }
+
+        .name-track {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .bottom-name {
+            font-size: 18px;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+        }
+        
+        .carousel-container > .bottom-name {
+            display: block;
+            text-align: center;
+            margin-top: -10px; 
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+
+        /* Ocultar inputs radio */
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* Funcionalidad del carrusel */
+        #thumb-1:checked ~ .text-track {
+            transform: translateX(0);
+        }
+
+        #thumb-2:checked ~ .text-track {
+            transform: translateX(-100%);
+        }
+
+        #thumb-3:checked ~ .text-track {
+            transform: translateX(-200%);
+        }
+
+        #thumb-1:checked ~ .carousel-nav .thumb-label:nth-child(1),
+        #thumb-2:checked ~ .carousel-nav .thumb-label:nth-child(2),
+        #thumb-3:checked ~ .carousel-nav .thumb-label:nth-child(3) {
+            opacity: 1;
+        }
+
+        #thumb-1:checked ~ .carousel-nav .thumb-label:nth-child(1) .thumb,
+        #thumb-2:checked ~ .carousel-nav .thumb-label:nth-child(2) .thumb,
+        #thumb-3:checked ~ .carousel-nav .thumb-label:nth-child(3) .thumb {
+            border-color: #4a6cf7;
+        }
+
+        #thumb-1:checked ~ .bottom-name:nth-of-type(1),
+        #thumb-2:checked ~ .bottom-name:nth-of-type(2),
+        #thumb-3:checked ~ .bottom-name:nth-of-type(3) {
+             display: block;
+        }
+
+        /* Posicionamiento de las tarjetas en la cuadrícula sin la imagen de la mujer */
+        /* Primera fila */
+        .testimonial-card:nth-child(1) { /* Burbuja Artem */
+            grid-column: 1 / span 2;
+            grid-row: 1;
+        }
+
+        .testimonial-card:nth-child(2) { /* Recurso Artem */
+            grid-column: 3 / span 2; /* Ahora ocupa más espacio */
+            grid-row: 1;
+        }
+        
+        /* Segunda fila */
+        .testimonial-card:nth-child(3) { /* Imagen del hombre Artem */
+            grid-column: 1 / span 1;
+            grid-row: 2;
+        }
+
+        .testimonial-card:nth-child(4) { /* Estrellas Jackie */
+            grid-column: 2 / span 3; /* Ahora ocupa más espacio */
+            grid-row: 2;
+        }
+
+        /* Carrusel grande abajo */
+        .testimonial-card:nth-child(5) { 
+            grid-column: 1 / span 4;
+            grid-row: 3; 
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .testimonials-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            /* Reorganización para 2 columnas sin la imagen de la mujer */
+            .testimonial-card:nth-child(1) { /* Burbuja Artem */
+                grid-column: 1 / span 2;
+                grid-row: 1;
+            }
+            
+            .testimonial-card:nth-child(2) { /* Recurso Artem */
+                grid-column: 1 / span 2;
+                grid-row: 2;
+            }
+            
+            .testimonial-card:nth-child(3) { /* Imagen del hombre Artem */
+                grid-column: 1 / span 1;
+                grid-row: 3;
+            }
+            
+            .testimonial-card:nth-child(4) { /* Estrellas Jackie */
+                grid-column: 2 / span 1; 
+                grid-row: 3; 
+            }
+            
+            .testimonial-card:nth-child(5) { /* Carrusel grande abajo */
+                grid-column: 1 / span 2;
+                grid-row: 4;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .testimonials-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-card:nth-child(n) {
+                grid-column: 1;
+                grid-row: auto;
+            }
+            
+            .carousel-container {
+                grid-column: 1;
+            }
+            
+            body {
+                padding: 20px 15px;
+            }
+        }
